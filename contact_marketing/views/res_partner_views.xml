@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Dedicated form view: displays the source field + recipients + send button -->
+    <record id="view_partner_marketing_announcement_form" model="ir.ui.view">
+        <field name="name">res.partner.marketing.announcement.form</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <form string="Marketing Announcement" create="false" delete="false" duplicate="false">
+                <header>
+                    <button name="action_send_marketing_whatsapp"
+                            type="object"
+                            string="Send via WhatsApp"
+                            icon="fa-whatsapp"
+                            class="btn-primary"
+                            confirm="Send this announcement to all selected contacts via WhatsApp?"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Marketing Announcement</h1>
+                    </div>
+                    <group>
+                        <field name="announced_source" nolabel="1" placeholder="Enter the marketing announcement here..."/>
+                    </group>
+                    <group string="Recipients">
+                        <field name="marketing_recipient_ids"
+                               nolabel="1"
+                               widget="many2many_tags"
+                               placeholder="Select contacts to notify..."
+                               options="{'no_create': True}"/>
+                    </group>
+
+                    <div class="o_field_widget" style="padding: 0 16px 16px 16px;">
+                        <button name="action_clear_recipients"
+                                type="object"
+                                string="Clear All"
+                                icon="fa-trash"
+                                class="btn-danger btn-sm"
+                                confirm="Are you sure you want to remove all recipients?"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action: opens the dedicated technical contact directly in form view -->
+    <record id="action_partner_marketing_announcement" model="ir.actions.act_window">
+        <field name="name">Marketing Announcement</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_partner_marketing_announcement_form"/>
+        <field name="res_id" ref="partner_marketing_announcement"/>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Root Marketing menu in the top bar -->
+    <menuitem id="menu_marketing_root"
+              name="Marketing"
+              sequence="60"
+              action="action_partner_marketing_announcement"
+              web_icon="contact_marketing,static/description/icon.png"/>
+
+</odoo>
