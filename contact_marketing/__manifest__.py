@@ -18,7 +18,7 @@ Features:
 - Whitespace normalization for template parameters
 - Clear selected recipients
     """,
-    'author': 'Sakkthi',
+    'author': 'USA Software Technologies',
     'website': 'https://usa-software-technologies.odoo.com/',
     'support': 'usasoftwaretechnologies@gmail.com',
     'license': 'LGPL-3',
