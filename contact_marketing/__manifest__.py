@@ -23,7 +23,7 @@ Features:
     'support': 'usasoftwaretechnologies@gmail.com',
     'license': 'LGPL-3',
     'icon': '/contact_marketing/static/description/icon.png',
-    'depends': ['contacts'],
+    'depends': ['contacts', 'whatsapp'],
     'data': [
         'data/marketing_partner_data.xml',
         'views/res_partner_views.xml',
